@@ -18,6 +18,7 @@ class _JobsState extends ConsumerState<FellowJobsScreen> {
   @override
   void initState() {
     super.initState();
+    ref.listenManual(workRevisionProvider, (_, __) => reload());
     load();
   }
 
