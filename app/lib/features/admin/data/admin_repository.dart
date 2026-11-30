@@ -6,12 +6,22 @@ import 'package:ngo_app/features/documents/data/document.dart';
 import 'package:ngo_app/features/profile/data/fellow_profile.dart';
 import 'package:ngo_app/features/volunteers/data/volunteer.dart';
 
-/// Read-only this phase — Admin has no write endpoints for fellow
-/// data/documents/volunteers yet (Phase 2 mandate §D).
 class AdminRepository {
   AdminRepository(this._apiClient);
 
   final ApiClient _apiClient;
+
+  Future<String> inviteFellow(String email) async {
+    try {
+      final response = await _apiClient.dio.post<Map<String, dynamic>>(
+        '/admin/fellows/invite',
+        data: {'email': email},
+      );
+      return response.data!['invite_url'] as String;
+    } on DioException catch (error) {
+      throw ApiClient.toApiException(error);
+    }
+  }
 
   Future<List<FellowSummary>> getFellows({int? block}) async {
     try {

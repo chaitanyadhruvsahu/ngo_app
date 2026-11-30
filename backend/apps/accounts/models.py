@@ -190,3 +190,9 @@ class FellowProfile(models.Model):
 
     def __str__(self) -> str:
         return f"FellowProfile({self.user_id}, {self.onboarding_step})"
+
+
+class FellowInvitation(models.Model):
+    email = models.EmailField(unique=True)
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()

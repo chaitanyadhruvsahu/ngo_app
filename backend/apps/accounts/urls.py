@@ -11,8 +11,10 @@ from apps.accounts.views import (
     SignupView,
     VerifyEmailView,
 )
+from apps.accounts.views_invitations import AcceptFellowInviteView
 
 urlpatterns = [
+    path("invitations/accept", AcceptFellowInviteView.as_view()),
     path("me", MyAccountView.as_view(), name="auth-me"),
     path("signup", SignupView.as_view(), name="auth-signup"),
     path("verify-email", VerifyEmailView.as_view(), name="auth-verify-email"),

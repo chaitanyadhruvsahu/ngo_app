@@ -84,8 +84,11 @@ reads `/api/v1/config` and hides the signup and password-reset links.
 Provision the initial accounts once using `python manage.py bootstrap_pilot`,
 with `PILOT_ADMIN_EMAIL`, `PILOT_ADMIN_PASSWORD`, `PILOT_FELLOW_EMAIL` and
 `PILOT_FELLOW_PASSWORD` supplied privately. Existing accounts and passwords are
-never changed. Additional users can be created by staff in `/admin/`; set active
-status and add a fellow profile for fellows. Handle password assistance manually.
+never changed. For each new fellow, open **People → Invite fellow** in the app, enter
+their email and choose **Create invite link**. Copy the link and share it privately.
+The fellow chooses a password, creating their account and profile in one step.
+Each link works once and expires after 48 hours. Generating a replacement for
+the same email invalidates the earlier link. Staff handle password assistance manually.
 Remove the bootstrap command and its credential variables after provisioning.
 
 To enable email later, configure the verified sender and API key, choose the

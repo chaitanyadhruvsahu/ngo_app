@@ -18,7 +18,7 @@ _TTL_HOURS = {
 }
 
 
-def _hash_token(raw_token: str) -> str:
+def hash_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
 
@@ -41,7 +41,7 @@ def issue_token(user: User, purpose: str) -> IssuedToken:
     record = AuthToken.objects.create(
         user=user,
         purpose=purpose,
-        token_hash=_hash_token(raw_token),
+        token_hash=hash_token(raw_token),
         expires_at=now + timezone.timedelta(hours=ttl_hours),
     )
     return IssuedToken(raw_token=raw_token, record=record)
@@ -53,7 +53,7 @@ def consume_token(raw_token: str, purpose: str) -> AuthToken | None:
     used). Returns None for any invalid/expired/reused/unknown token so
     callers can give a single generic error regardless of which case hit.
     """
-    token_hash = _hash_token(raw_token)
+    token_hash = hash_token(raw_token)
     try:
         record = AuthToken.objects.select_related("user").get(
             token_hash=token_hash, purpose=purpose

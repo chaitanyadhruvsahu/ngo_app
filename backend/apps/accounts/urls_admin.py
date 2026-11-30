@@ -7,10 +7,12 @@ FellowProfile), so this is a one-directional addition, not a new cycle.
 from django.urls import path
 
 from apps.accounts.views_admin import AdminFellowDetailView, AdminFellowListView
+from apps.accounts.views_invitations import FellowInviteView
 from apps.documents.views import AdminFellowDocumentListView
 from apps.volunteers.views import AdminFellowVolunteerListView
 
 urlpatterns = [
+    path("fellows/invite", FellowInviteView.as_view()),
     path("fellows", AdminFellowListView.as_view(), name="admin-fellow-list"),
     path("fellows/<uuid:fellow_id>", AdminFellowDetailView.as_view(), name="admin-fellow-detail"),
     path(

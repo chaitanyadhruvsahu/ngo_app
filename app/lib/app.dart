@@ -12,6 +12,7 @@ import 'package:ngo_app/features/admin/presentation/admin_fellow_list_screen.dar
 import 'package:ngo_app/features/auth/application/auth_controller.dart';
 import 'package:ngo_app/features/auth/application/auth_state.dart';
 import 'package:ngo_app/features/auth/presentation/login_screen.dart';
+import 'package:ngo_app/features/auth/presentation/join_fellow_screen.dart';
 import 'package:ngo_app/features/auth/presentation/reset_password_confirm_screen.dart';
 import 'package:ngo_app/features/auth/presentation/reset_password_request_screen.dart';
 import 'package:ngo_app/features/auth/presentation/signup_screen.dart';
@@ -66,6 +67,7 @@ final _routerProvider = Provider<GoRouter>((ref) {
       // Authenticated: keep users off the login/signup screens, route each
       // role to its own landing shell.
       if (goingToAuthRoute &&
+          state.matchedLocation != '/join' &&
           state.matchedLocation != '/status' &&
           state.matchedLocation != '/verify-email' &&
           state.matchedLocation != '/reset-password/confirm') {
@@ -85,6 +87,11 @@ final _routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             const Scaffold(body: Center(child: CircularProgressIndicator())),
       ),
+      GoRoute(
+          path: '/join',
+          builder: (context, state) => JoinFellowScreen(
+              key: ValueKey(state.uri.query),
+              token: state.uri.queryParameters['token'])),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
           path: '/signup', builder: (context, state) => const SignupScreen()),
@@ -160,7 +167,9 @@ final _routerProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => const AdminProfileScreen()),
                 GoRoute(
                     path: 'fellows',
-                    builder: (context, state) => const FellowDirectoryScreen()),
+                    builder: (context, state) => FellowDirectoryScreen(
+                        key: ValueKey(state.uri.query),
+                        invite: state.uri.queryParameters['tab'] == 'invite')),
                 GoRoute(
                   path: 'notifications',
                   builder: (context, state) => const UpdatesScreen(admin: true),
@@ -199,6 +208,7 @@ final _routerProvider = Provider<GoRouter>((ref) {
 });
 
 const _publicRoutes = [
+  '/join',
   '/login',
   '/signup',
   '/verify-email',

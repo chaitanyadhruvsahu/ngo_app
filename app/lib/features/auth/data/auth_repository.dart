@@ -21,6 +21,12 @@ class AuthRepository {
 
   final ApiClient _apiClient;
 
+  Future<String> acceptFellowInvitation(String token, String password) async {
+    final data = await _post(
+        '/auth/invitations/accept', {'token': token, 'new_password': password});
+    return data['email'] as String;
+  }
+
   Future<void> signup({required String email, required String password}) {
     return _post('/auth/signup', {'email': email, 'password': password});
   }
