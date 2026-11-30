@@ -159,6 +159,15 @@ class ResendVerificationView(EmailFlowView):
         )
 
 
+class MyAccountView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        response = Response({"email": request.user.email})
+        response["Cache-Control"] = "private, no-store"
+        return response
+
+
 class LoginView(APIView):
     """Generic 401 on any failure — unknown email, wrong password, unverified
     or disabled account are all indistinguishable to the caller.

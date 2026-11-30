@@ -4,6 +4,7 @@ from unittest.mock import patch
 from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.urls import reverse
 
 from apps.accounts.models import AuthToken, User
 
@@ -20,6 +21,22 @@ class EmailDisabledTests(TestCase):
             self.assertEqual(response.json()["error"]["code"], "email_auth_disabled")
         self.assertEqual(User.objects.count(), 0)
         self.assertEqual(AuthToken.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_staff_can_provision_a_login_ready_fellow_from_add_user(self):
+        staff = User.objects.create_superuser(email="staff@example.org", password="staff-test-password")
+        self.client.force_login(staff)
+        response = self.client.post(reverse("admin:accounts_user_add"), {
+            "email": "new-fellow@example.org", "role": "fellow", "status": "active",
+            "password1": "unique-test-password", "password2": "unique-test-password",
+            "_save": "Save",
+        })
+        self.assertEqual(response.status_code, 302)
+        user = User.objects.get(email="new-fellow@example.org")
+        self.assertEqual(user.fellow_profile.onboarding_step, "profile_pending")
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+        self.assertTrue(user.check_password("unique-test-password"))
         self.assertEqual(len(mail.outbox), 0)
 
     def test_config_and_existing_account_login(self):

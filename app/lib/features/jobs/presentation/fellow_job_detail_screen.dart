@@ -22,6 +22,7 @@ class _FellowJobDetailScreenState extends ConsumerState<FellowJobDetailScreen> {
   final _form = GlobalKey<FormState>();
   final _photos = <JobPhotoCapture>[];
   late Future<Map<String, dynamic>> _job;
+  bool _submitting = false;
   bool _busy = false,
       _captureBusy = false,
       _locationAllowed = false,
@@ -84,6 +85,7 @@ class _FellowJobDetailScreenState extends ConsumerState<FellowJobDetailScreen> {
     if (_busy || _captureBusy) return;
     setState(() {
       _busy = true;
+      _submitting = submission;
       _error = null;
     });
     try {
@@ -107,7 +109,12 @@ class _FellowJobDetailScreenState extends ConsumerState<FellowJobDetailScreen> {
             error is ApiException ? error.userMessage : t('jobs.action_error'));
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _submitting = false;
+        });
+      }
     }
   }
 
@@ -174,15 +181,7 @@ class _FellowJobDetailScreenState extends ConsumerState<FellowJobDetailScreen> {
                             if (job['deadline'] != null)
                               Text(
                                   '${t('jobs.due_by')}: ${DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(DateTime.parse(job['deadline'] as String))}'),
-                            if (_error != null)
-                              Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 12),
-                                  child: Text(_error!,
-                                      style: TextStyle(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .error))),
+                            if (!canSubmit && _error != null) Text(_error!),
                             if (_busy || _captureBusy)
                               const LinearProgressIndicator(),
                             if (status == 'assigned' || status == 'rejected')
@@ -282,11 +281,25 @@ class _FellowJobDetailScreenState extends ConsumerState<FellowJobDetailScreen> {
                                     subtitle:
                                         Text(t('jobs.location_optional'))),
                               const SizedBox(height: AppSpacing.md),
+                              if (_error != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: AppSpacing.sm),
+                                  child: Semantics(
+                                      liveRegion: true,
+                                      child: Text(_error!,
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .error))),
+                                ),
                               FilledButton.icon(
                                   onPressed:
                                       _busy || _captureBusy ? null : _submit,
                                   icon: const Icon(Icons.send_outlined),
-                                  label: Text(t('jobs.submit'))),
+                                  label: Text(t(_submitting
+                                      ? 'jobs.uploading'
+                                      : 'jobs.submit'))),
                             ],
                             const SizedBox(height: 24),
                             Text(t('jobs.submission_history'),

@@ -3,6 +3,7 @@ from django.urls import path
 from apps.accounts.views import (
     LoginView,
     LogoutView,
+    MyAccountView,
     PasswordResetConfirmView,
     PasswordResetRequestView,
     RefreshView,
@@ -12,6 +13,7 @@ from apps.accounts.views import (
 )
 
 urlpatterns = [
+    path("me", MyAccountView.as_view(), name="auth-me"),
     path("signup", SignupView.as_view(), name="auth-signup"),
     path("verify-email", VerifyEmailView.as_view(), name="auth-verify-email"),
     path("resend-verification", ResendVerificationView.as_view(), name="auth-resend-verification"),

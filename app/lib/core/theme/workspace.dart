@@ -103,11 +103,6 @@ class WorkspaceShell extends ConsumerWidget {
         ? <(IconData, String, String)>[]
         : [
             (
-              Icons.folder_outlined,
-              ux(context, 'Documents', 'दस्तावेज़'),
-              '/documents'
-            ),
-            (
               Icons.notifications_none_rounded,
               ux(context, 'Updates', 'अपडेट'),
               '/notifications'
@@ -185,6 +180,7 @@ class WorkspaceShell extends ConsumerWidget {
                               navItem(
                                   destinations[i],
                                   i == selected &&
+                                      path != '/admin/profile' &&
                                       !extras.any((x) => x.$3 == path)),
                             for (final item in extras)
                               navItem(item, item.$3 == path),
@@ -255,7 +251,10 @@ class WorkspaceShell extends ConsumerWidget {
                           padding: EdgeInsets.symmetric(horizontal: 12),
                           child: Icon(Icons.chevron_right,
                               size: 16, color: AppColors.muted)),
-                      Text(destinations[selected].$2,
+                      Text(
+                          path == '/admin/profile'
+                              ? ux(context, 'My profile', 'मेरी प्रोफ़ाइल')
+                              : destinations[selected].$2,
                           style: const TextStyle(
                               fontSize: 13, fontWeight: FontWeight.w600)),
                     ],
@@ -272,38 +271,11 @@ class WorkspaceShell extends ConsumerWidget {
                             admin ? '/admin/notifications' : '/notifications'),
                         icon: const Icon(Icons.notifications_none_rounded,
                             size: 22)),
-                    if (!desktop)
-                      PopupMenuButton<String>(
-                          tooltip: ux(context, 'More options', 'अन्य विकल्प'),
-                          icon: const Icon(Icons.more_horiz),
-                          onSelected: (value) {
-                            if (value == 'logout') {
-                              ref
-                                  .read(authControllerProvider.notifier)
-                                  .logout();
-                            } else {
-                              context.go(value);
-                            }
-                          },
-                          itemBuilder: (_) => [
-                                for (final item in extras)
-                                  PopupMenuItem(
-                                      value: item.$3, child: Text(item.$2)),
-                                PopupMenuItem(
-                                    value: 'logout',
-                                    child: Text(
-                                        ux(context, 'Sign out', 'साइन आउट')))
-                              ])
-                    else
-                      Container(
-                          margin: const EdgeInsets.only(left: 16),
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                              color: AppColors.lime.withValues(alpha: .4),
-                              borderRadius: BorderRadius.circular(12)),
-                          child: Text(admin ? 'NGO' : 'ME',
-                              style: const TextStyle(
-                                  fontSize: 11, fontWeight: FontWeight.w700))),
+                    IconButton.filledTonal(
+                        tooltip: ux(context, 'My profile', 'मेरी प्रोफ़ाइल'),
+                        onPressed: () =>
+                            context.go(admin ? '/admin/profile' : '/profile'),
+                        icon: const Icon(Icons.person_outline_rounded)),
                   ]))),
           Expanded(child: Semantics(container: true, child: child)),
         ])),

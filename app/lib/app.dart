@@ -113,10 +113,15 @@ final _routerProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const OnboardingShellScreen()),
             GoRoute(
                 path: '/profile',
-                builder: (context, state) => const ProfileScreen()),
+                builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                      path: 'documents',
+                      builder: (context, state) => const DocumentsScreen()),
+                ]),
             GoRoute(
                 path: '/documents',
-                builder: (context, state) => const DocumentsScreen()),
+                redirect: (context, state) => '/profile/documents'),
             GoRoute(
                 path: '/notifications',
                 builder: (context, state) => const UpdatesScreen()),
@@ -150,6 +155,9 @@ final _routerProvider = Provider<GoRouter>((ref) {
               path: '/admin',
               builder: (context, state) => const AdminFellowListScreen(),
               routes: [
+                GoRoute(
+                    path: 'profile',
+                    builder: (context, state) => const AdminProfileScreen()),
                 GoRoute(
                     path: 'fellows',
                     builder: (context, state) => const FellowDirectoryScreen()),

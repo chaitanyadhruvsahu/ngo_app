@@ -13,7 +13,7 @@ class FellowJobsScreen extends ConsumerStatefulWidget {
 
 class _JobsState extends ConsumerState<FellowJobsScreen> {
   late Future<Map<String, dynamic>> jobs;
-  String? status;
+  String? status = 'to_do';
   int page = 1;
   @override
   void initState() {
@@ -41,24 +41,17 @@ class _JobsState extends ConsumerState<FellowJobsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        ux(context, 'Small steps. Meaningful progress.',
-                            'छोटे कदम। सार्थक प्रगति।'),
-                        style: Theme.of(context).textTheme.titleLarge),
-                    const SizedBox(height: 7),
-                    Text(
-                        ux(
-                            context,
-                            'Everything you’re working on, from first step to final review.',
-                            'पहले कदम से अंतिम समीक्षा तक, आपके सभी कार्य।'),
-                        style: const TextStyle(
-                            color: AppColors.muted, fontSize: 13)),
+                        ux(context,
+                            'To do includes new assignments, work in progress and work returned for changes.',
+                            'करना है में नए कार्य, जारी कार्य और बदलाव के लिए लौटाए गए कार्य शामिल हैं।'),
+                        style: const TextStyle(color: AppColors.muted, fontSize: 13)),
                     const SizedBox(height: 20),
                     SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(children: [
                           for (final item in <(String?, String, String)>[
+                            ('to_do', 'To do', 'करना है'),
                             (null, 'All work', 'सभी'),
-                            ('assigned', 'To do', 'करना है'),
                             ('in_progress', 'In progress', 'प्रगति में'),
                             ('submitted', 'In review', 'समीक्षाधीन'),
                             ('approved', 'Completed', 'पूर्ण'),
@@ -114,8 +107,12 @@ class _JobsState extends ConsumerState<FellowJobsScreen> {
                                               'अगले काम के लिए तैयार'),
                                           message: ux(
                                               context,
-                                              'Assignments in this stage will appear here.',
-                                              'इस स्थिति के कार्य यहाँ दिखेंगे।'),
+                                              status == 'to_do'
+                                                  ? 'New assignments, work in progress and work returned for changes appear here.'
+                                                  : 'Assignments in this stage will appear here.',
+                                              status == 'to_do'
+                                                  ? 'नए कार्य, जारी कार्य और बदलाव के लिए लौटाए गए कार्य यहाँ दिखेंगे।'
+                                                  : 'इस स्थिति के कार्य यहाँ दिखेंगे।'),
                                           icon: Icons.work_outline),
                                     for (final job in rows)
                                       JobTile(

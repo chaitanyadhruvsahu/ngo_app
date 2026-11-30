@@ -142,6 +142,13 @@ class ApiClient {
       return ApiException.fromEnvelope(data,
           statusCode: error.response?.statusCode);
     }
+    final status = error.response?.statusCode;
+    if (status != null) {
+      return ApiException(
+          code: status == 413 ? 'file_too_large' : 'request_failed',
+          message: 'The server could not complete the request.',
+          statusCode: status);
+    }
     return ApiException(
       code: 'network_error',
       message:

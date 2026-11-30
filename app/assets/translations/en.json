@@ -149,6 +149,7 @@
     "validation": "Some details could not be accepted. Check the required fields, dates and numbers, then try again."
   },
   "jobs": {
+    "uploading": "Uploading evidence…",
     "due_by": "Due by",
     "submit_hint": "Add the time you spent and at least one clear photo. You can review them before submitting.",
     "step_hours": "1. Time spent",

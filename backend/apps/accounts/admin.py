@@ -34,6 +34,13 @@ class UserAdmin(DjangoUserAdmin):
             },
         ),
     )
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if obj.role == User.Role.FELLOW and obj.status == User.Status.ACTIVE:
+            FellowProfile.objects.get_or_create(
+                user=obj, defaults={"onboarding_step": FellowProfile.OnboardingStep.PROFILE_PENDING}
+            )
+
     filter_horizontal = ("groups", "user_permissions")
 
 

@@ -397,7 +397,7 @@ class WorkspaceOverview extends ConsumerWidget {
                                 Icon(
                                     admin
                                         ? Icons.insights_rounded
-                                        : Icons.folder_open_rounded,
+                                        : Icons.groups_outlined,
                                     color: AppColors.primary,
                                     size: 27),
                                 const SizedBox(height: 17),
@@ -406,10 +406,10 @@ class WorkspaceOverview extends ConsumerWidget {
                                         context,
                                         admin
                                             ? 'See your collective impact'
-                                            : 'Your essentials, together',
+                                            : 'Your volunteers',
                                         admin
                                             ? 'मिलकर किए काम का असर'
-                                            : 'आपकी ज़रूरी चीज़ें, एक साथ'),
+                                            : 'आपके स्वयंसेवक'),
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleMedium),
@@ -419,28 +419,18 @@ class WorkspaceOverview extends ConsumerWidget {
                                         context,
                                         admin
                                             ? 'Explore progress across blocks, people and approved work.'
-                                            : 'Keep documents and volunteer details close at hand.',
+                                            : 'View and update the people you work with.',
                                         admin
                                             ? 'क्षेत्र, टीम और स्वीकृत कार्यों की प्रगति देखें।'
-                                            : 'दस्तावेज़ और स्वयंसेवकों की जानकारी साथ रखें।'),
+                                            : 'अपने स्वयंसेवकों की जानकारी देखें और अपडेट करें।'),
                                     style: const TextStyle(
                                         color: AppColors.muted, fontSize: 13)),
                                 const SizedBox(height: 16),
-                                _QuickLink(
-                                    icon: admin
-                                        ? Icons.bar_chart
-                                        : Icons.description_outlined,
-                                    title: ux(
-                                        context,
-                                        admin
-                                            ? 'Open impact report'
-                                            : 'My documents',
-                                        admin
-                                            ? 'प्रभाव रिपोर्ट खोलें'
-                                            : 'मेरे दस्तावेज़'),
-                                    onTap: () => context.go(admin
-                                        ? '/admin/reports'
-                                        : '/documents')),
+                                if (admin)
+                                  _QuickLink(
+                                    icon: Icons.bar_chart,
+                                    title: ux(context, 'Open impact report', 'प्रभाव रिपोर्ट खोलें'),
+                                    onTap: () => context.go('/admin/reports')),
                                 if (!admin)
                                   _QuickLink(
                                       icon: Icons.groups_outlined,

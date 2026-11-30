@@ -70,7 +70,9 @@ def list_response(request, *, mine=False):
     elif request.query_params.get("fellow"):
         fellow_id = serializers.UUIDField().run_validation(request.query_params["fellow"])
         rows = rows.filter(assigned_to_id=fellow_id)
-    if request.query_params.get("status"):
+    if mine and request.query_params.get("status") == "to_do":
+        rows = rows.filter(status__in=[Job.Status.ASSIGNED, Job.Status.IN_PROGRESS, Job.Status.REJECTED])
+    elif request.query_params.get("status"):
         state = serializers.ChoiceField(choices=Job.Status.values).run_validation(
             request.query_params["status"]
         )

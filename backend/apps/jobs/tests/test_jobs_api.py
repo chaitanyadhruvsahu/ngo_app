@@ -126,6 +126,26 @@ class JobsApiTests(APITestCase):
             },
         )
 
+    @override_settings(FILE_UPLOAD_MAX_MEMORY_SIZE=1)
+    def test_five_disk_backed_photos(self):
+        response = self.submit(photos=[photo() for _ in range(5)])
+        self.assertEqual(response.status_code, 201, response.data)
+        self.assertEqual(len(response.data["submissions"][0]["photos"]), 5)
+
+    def test_my_to_do_tracks_work_until_submitted_and_again_after_rejection(self):
+        self.client.force_authenticate(self.user)
+        url = reverse("job-mine") + "?status=to_do"
+        self.assertEqual(self.client.get(url).data["count"], 1)
+        self.client.post(self.url("job-start"))
+        self.assertEqual(self.client.get(url).data["count"], 1)
+        response = self.submit()
+        self.assertEqual(self.client.get(url).data["count"], 0)
+        self.review(response.data["submissions"][0]["id"], "rejected", "Please revise")
+        self.client.force_authenticate(self.user)
+        self.assertEqual(self.client.get(url).data["count"], 1)
+        self.client.force_authenticate(self.other)
+        self.assertEqual(self.client.get(url).data["count"], 0)
+
     def test_lifecycle_preserves_attempts_and_complete_audit(self):
         self.client.force_authenticate(self.user)
         self.assertEqual(self.client.post(self.url("job-start")).status_code, 200)

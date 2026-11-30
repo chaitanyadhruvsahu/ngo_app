@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ngo_app/core/api/api_exception.dart';
-import 'package:ngo_app/core/i18n/language_menu.dart';
 import 'package:ngo_app/core/i18n/translator.dart';
 import 'package:ngo_app/core/theme/app_theme.dart';
 import 'package:ngo_app/core/theme/workspace.dart';
@@ -25,7 +24,6 @@ class ReportsScreen extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(
               title: Text(t('reports.title')),
-              actions: const [LanguageMenu()],
               bottom: TabBar(isScrollable: true, tabs: [
                 Tab(text: t('reports.dashboard')),
                 Tab(text: t('reports.volunteers')),

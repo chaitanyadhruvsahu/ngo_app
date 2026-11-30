@@ -70,7 +70,9 @@ class SubmissionInputSerializer(serializers.Serializer):
     location_consent = serializers.BooleanField(required=False, default=False)
 
     def to_internal_value(self, data):
-        data = data.copy()
+        # Multipart requests can contain disk-backed files. Only the scalar
+        # metadata belongs in this serializer; the view streams the photos.
+        data = {key: data[key] for key in self.fields if key in data}
         # Optional capture failures (including malformed device timestamps) do
         # not prevent the hours/photos workflow. Server time is authoritative.
         if "device_timestamp" in data:
