@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.block_filters import block_number, filter_block
+from apps.accounts.login_ids import display_login_id
 from apps.accounts.models import Block, FellowProfile
 from apps.accounts.permissions import IsAdmin
 from apps.jobs.models import Job, JobSubmission
@@ -79,9 +80,13 @@ class ExportView(APIView):
         serializers.ChoiceField(choices=ExportLog.Type.values).run_validation(export_type)
         number = block_number(request)
         if export_type == ExportLog.Type.FELLOW_CONTACT_LIST:
-            headers = ["Fellow ID", "Name", "Email", "Phone", "Block"]
-            rows = filter_block(FellowProfile.objects.all(), request).values_list(
+            headers = ["Fellow ID", "Name", "Login ID or email", "Phone", "Block"]
+            contacts = filter_block(FellowProfile.objects.all(), request).values_list(
                 "id", "full_name", "user__email", "phone_number", "block__number"
+            )
+            rows = (
+                (pk, name, display_login_id(email), phone, block)
+                for pk, name, email, phone, block in contacts
             )
         else:
             headers = ["Volunteer ID", "Name", "Phone", "Fellow", "Block", "Participation status"]

@@ -7,6 +7,7 @@ class FellowProfile {
   const FellowProfile({
     required this.id,
     required this.email,
+    String? loginId,
     required this.block,
     required this.onboardingStep,
     required this.fullName,
@@ -18,12 +19,13 @@ class FellowProfile {
     required this.bankIfsc,
     required this.bankAccountHolderName,
     required this.consentGivenAt,
-  });
+  }) : loginId = loginId ?? email;
 
   factory FellowProfile.fromJson(Map<String, dynamic> json) {
     return FellowProfile(
       id: json['id'] as String,
       email: json['email'] as String,
+      loginId: json['login_id'] as String?,
       block: json['block'] as String?,
       onboardingStep: json['onboarding_step'] as String,
       fullName: json['full_name'] as String? ?? '',
@@ -40,6 +42,7 @@ class FellowProfile {
 
   final String id;
   final String email;
+  final String loginId;
   final String? block;
   final String onboardingStep;
   final String fullName;

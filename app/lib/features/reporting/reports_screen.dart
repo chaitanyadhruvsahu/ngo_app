@@ -277,7 +277,7 @@ class _DashboardState extends ConsumerState<_DashboardTab> {
                         value: fellow.id,
                         child: Text(
                             fellow.fullName.isEmpty
-                                ? fellow.email
+                                ? fellow.loginId
                                 : fellow.fullName,
                             overflow: TextOverflow.ellipsis)))
                   ],

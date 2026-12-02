@@ -158,7 +158,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       Text(t('profile.basic_section_title'),
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(profile.email,
+                      Text(profile.loginId,
                           style: Theme.of(context).textTheme.bodyMedium),
                       const SizedBox(height: AppSpacing.lg),
                       _BlockDropdown(
@@ -340,7 +340,7 @@ final _accountEmailProvider = FutureProvider.autoDispose<String>((ref) async {
       .watch(apiClientProvider)
       .dio
       .get<Map<String, dynamic>>('/auth/me');
-  return response.data!['email'] as String;
+  return (response.data!['login_id'] ?? response.data!['email']) as String;
 });
 
 class AdminProfileScreen extends ConsumerWidget {

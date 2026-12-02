@@ -205,8 +205,8 @@ class _FellowPicker extends ConsumerWidget {
                   value: fellow.id,
                   child: Text(
                       fellow.fullName.isEmpty
-                          ? fellow.email
-                          : '${fellow.fullName} (${fellow.email})',
+                          ? fellow.loginId
+                          : '${fellow.fullName} (${fellow.loginId})',
                       overflow: TextOverflow.ellipsis))
           ],
           onChanged: onChanged,

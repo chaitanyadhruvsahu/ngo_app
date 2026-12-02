@@ -2,6 +2,7 @@ from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 
+from apps.accounts.login_ids import account_email
 from apps.accounts.models import Block, FellowProfile
 
 
@@ -23,8 +24,12 @@ class ResendVerificationSerializer(serializers.Serializer):
 
 
 class LoginSerializer(serializers.Serializer):
-    email = serializers.EmailField()
+    # Keep the wire field compatible with existing clients.
+    email = serializers.CharField(max_length=254)
     password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate_email(self, value):
+        return serializers.EmailField().run_validation(account_email(value))
 
 
 class PasswordResetRequestSerializer(serializers.Serializer):
@@ -70,6 +75,7 @@ class FellowProfileDetailSerializer(serializers.ModelSerializer):
     """
 
     email = serializers.EmailField(source="user.email", read_only=True)
+    login_id = serializers.ReadOnlyField(source="user.login_id")
     block = serializers.PrimaryKeyRelatedField(
         queryset=Block.objects.filter(is_active=True), required=False, allow_null=True
     )
@@ -79,6 +85,7 @@ class FellowProfileDetailSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "email",
+            "login_id",
             "block",
             "onboarding_step",
             "full_name",
@@ -104,10 +111,11 @@ class FellowProfileListSerializer(serializers.ModelSerializer):
     """
 
     email = serializers.EmailField(source="user.email", read_only=True)
+    login_id = serializers.ReadOnlyField(source="user.login_id")
 
     class Meta:
         model = FellowProfile
-        fields = ["id", "email", "block", "full_name", "onboarding_step", "created_at"]
+        fields = ["id", "email", "login_id", "block", "full_name", "onboarding_step", "created_at"]
         read_only_fields = fields
 
 

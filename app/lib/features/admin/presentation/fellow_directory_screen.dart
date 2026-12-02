@@ -61,8 +61,8 @@ class _DirectoryState extends ConsumerState<FellowDirectoryScreen> {
                       setState(() => search = value.toLowerCase()),
                   decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.search),
-                      hintText: ux(context, 'Search by name or email',
-                          'नाम या ईमेल से खोजें')))),
+                      hintText: ux(context, 'Name, ID or email',
+                          'नाम, आईडी या ईमेल से खोजें')))),
           BlockFilter(
               value: block, onChanged: (value) => setState(() => block = value))
         ]),
@@ -79,7 +79,7 @@ class _DirectoryState extends ConsumerState<FellowDirectoryScreen> {
             data: (fellows) {
               final visible = fellows
                   .where((f) =>
-                      '${f.fullName} ${f.email}'.toLowerCase().contains(search))
+                      '${f.fullName} ${f.loginId}'.toLowerCase().contains(search))
                   .toList();
               return Column(children: [
                 if (visible.isEmpty)
@@ -97,10 +97,10 @@ class _DirectoryState extends ConsumerState<FellowDirectoryScreen> {
                                   AppColors.lime.withValues(alpha: .5),
                               foregroundColor: AppColors.primary,
                               child: Text(
-                                  (f.fullName.isEmpty ? f.email : f.fullName)
+                                  (f.fullName.isEmpty ? f.loginId : f.fullName)
                                       .substring(0, 1)
                                       .toUpperCase())),
-                          title: Text(f.fullName.isEmpty ? f.email : f.fullName,
+                          title: Text(f.fullName.isEmpty ? f.loginId : f.fullName,
                               style:
                                   const TextStyle(fontWeight: FontWeight.w600)),
                           subtitle: Padding(
@@ -108,7 +108,7 @@ class _DirectoryState extends ConsumerState<FellowDirectoryScreen> {
                               child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(f.email,
+                                    Text(f.loginId,
                                         style: const TextStyle(
                                             fontSize: 12,
                                             color: AppColors.muted)),

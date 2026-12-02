@@ -248,3 +248,22 @@ class PasswordResetFlowTests(APITestCase):
         )
         self.assertEqual(second.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(second.data["error"]["code"], "invalid_token")
+
+
+class RosterLoginTests(APITestCase):
+    def test_short_id_preserves_account_and_role(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        for short, role in (("APF26-001", "fellow"), ("SHABNUM", "admin")):
+            email = short.lower() + "@saath.invalid"
+            user = User.objects.create_user(
+                email=email, password="roster-test-password", role=role, status="active"
+            )
+            self.assertEqual(user.login_id, short)
+            for value in (short.lower(), short, email):
+                response = self.client.post(
+                    reverse("auth-login"), {"email": value, "password": "roster-test-password"}
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.data["role"], role)
+            cache.clear()

@@ -30,6 +30,8 @@
     "password_error": "Use at least 10 characters. Avoid common passwords and passwords made only of numbers.",
     "login_title": "Log in",
     "signup_title": "Create an account",
+    "login_id_label": "Login ID or email",
+    "login_id_required": "Enter your login ID or email.",
     "email_label": "Email",
     "password_label": "Password",
     "new_password_label": "New password",
@@ -133,7 +135,7 @@
   },
   "errors": {
     "network_error": "Check your internet connection, then try again.",
-    "invalid_credentials": "The email or password is incorrect. Check both and try again.",
+    "invalid_credentials": "Check your login ID or email and your password.",
     "invalid_token": "This link or session has expired. Request a new link or log in again.",
     "session_expired": "Your session has ended. Please log in again.",
     "duplicate_volunteer": "You already have a volunteer with this phone number. Check your volunteer list.",

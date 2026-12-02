@@ -77,13 +77,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: 30),
                 TextFormField(
                   controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const [AutofillHints.email],
+                  keyboardType: TextInputType.text,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  autofillHints: const [AutofillHints.username],
                   decoration: InputDecoration(
-                      labelText: t('auth.email_label'),
-                      prefixIcon: const Icon(Icons.alternate_email, size: 19)),
-                  validator: (value) => (value == null || !value.contains('@'))
-                      ? t('auth.email_error')
+                      labelText: t('auth.login_id_label'),
+                      hintText: 'APF26-001',
+                      prefixIcon: const Icon(Icons.person_outline, size: 19)),
+                  validator: (value) => (value == null || value.trim().isEmpty)
+                      ? t('auth.login_id_required')
                       : null,
                 ),
                 const SizedBox(height: AppSpacing.md),

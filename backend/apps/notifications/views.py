@@ -9,6 +9,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.login_ids import display_login_id
 from apps.accounts.models import User
 from apps.accounts.permissions import IsAdmin
 from apps.notifications.models import Notification, NotificationRecipientState
@@ -42,7 +43,10 @@ class TargetsView(PrivateResponseMixin, APIView):
     def get(self, request):
         rows = User.objects.filter(status=User.Status.ACTIVE).order_by("email").values("id", "email")
         paginator = Pagination()
-        return paginator.get_paginated_response(paginator.paginate_queryset(rows, request))
+        page = paginator.paginate_queryset(rows, request)
+        for row in page:
+            row["login_id"] = display_login_id(row["email"])
+        return paginator.get_paginated_response(page)
 
 
 class MineView(PrivateResponseMixin, generics.ListAPIView):

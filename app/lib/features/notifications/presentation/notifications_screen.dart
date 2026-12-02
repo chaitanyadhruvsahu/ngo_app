@@ -355,7 +355,7 @@ class _CreateState extends ConsumerState<NotificationCreateScreen> {
                                         child: Text(
                                             target == 'block'
                                                 ? 'Block ${row['number']}'
-                                                : row['email'] as String,
+                                                : (row['login_id'] ?? row['email']) as String,
                                             overflow: TextOverflow.ellipsis)))
                                     .toList(),
                                 onChanged: saving || targets == null

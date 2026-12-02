@@ -108,7 +108,7 @@ void main() {
     await tester.ensureVisible(find.byType(ElevatedButton));
     await tester.tap(find.byType(ElevatedButton));
     await tester.pumpAndSettle();
-    expect(find.text('सही ईमेल पता लिखें, जैसे name@example.com।'),
+    expect(find.text('अपनी लॉगिन आईडी या ईमेल दर्ज करें।'),
         findsOneWidget);
     expect(tester.takeException(), isNull);
   });

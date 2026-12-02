@@ -163,7 +163,7 @@ class MyAccountView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        response = Response({"email": request.user.email})
+        response = Response({"email": request.user.email, "login_id": request.user.login_id})
         response["Cache-Control"] = "private, no-store"
         return response
 

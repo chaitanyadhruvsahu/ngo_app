@@ -4,6 +4,7 @@ from django.contrib.auth.base_user import AbstractBaseUser
 from django.contrib.auth.models import PermissionsMixin
 from django.db import models
 
+from apps.accounts.login_ids import display_login_id
 from apps.accounts.managers import UserManager
 from apps.core.encrypted_fields import EncryptedCharField
 
@@ -48,6 +49,10 @@ class User(AbstractBaseUser, PermissionsMixin):
         # the Postgres citext extension: always persist lower-cased.
         self.email = self.email.lower()
         super().save(*args, **kwargs)
+
+    @property
+    def login_id(self):
+        return display_login_id(self.email)
 
     @property
     def is_active(self) -> bool:

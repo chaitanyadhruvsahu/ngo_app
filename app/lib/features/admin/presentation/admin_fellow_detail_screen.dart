@@ -71,7 +71,7 @@ class _ProfileSection extends ConsumerWidget {
                   : t('admin.no_name_yet'),
               style: Theme.of(context).textTheme.headlineMedium,
             ),
-            Text(profile.email, style: Theme.of(context).textTheme.bodyMedium),
+            Text(profile.loginId, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: AppSpacing.md),
             _field(t('profile.phone_number_label'), profile.phoneNumber),
             _field(t('profile.address_label'), profile.address),

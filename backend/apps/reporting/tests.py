@@ -100,7 +100,7 @@ class ReportingTests(APITestCase):
             response = self.client.get("/api/v1/admin/exports/fellow_contact_list?block=3")
         self.assertEqual(response.status_code, 200)
         rows = cells(response.content)
-        self.assertEqual(rows[0], ["Fellow ID", "Name", "Email", "Phone", "Block"])
+        self.assertEqual(rows[0], ["Fellow ID", "Name", "Login ID or email", "Phone", "Block"])
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[1][1:], ["Fellow 3", "fellow3@example.com", "+919876543203", "3"])
         sql = " ".join(q["sql"] for q in queries).lower()
